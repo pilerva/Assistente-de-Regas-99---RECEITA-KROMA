@@ -18,6 +18,11 @@
     input, select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #2a2f3a; background: #0f1115; color: #ffffff; font-size: 0.95rem; margin-bottom: 8px; }
     .recipe-toggle { display: flex; gap: 10px; margin-bottom: 14px; }
     .btn-recipe { flex: 1; padding: 11px; border-radius: 6px; border: 1px solid #2a2f3a; background: #0f1115; color: #9ca3af; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 0.88rem; }
+    .recipe-toggle { position:relative; }
+    .rec-menu { display:none; position:absolute; right:0; top:calc(100% + 4px); width:calc(50% - 4px); flex-direction:column; background:#0f1115; border:1px solid #3b82f6; border-radius:8px; overflow:hidden; z-index:30; box-shadow:0 8px 24px rgba(0,0,0,0.5); }
+    .rec-menu button { padding:12px 10px; border:0; border-bottom:1px solid #2a2f3a; background:transparent; color:#e5e7eb; font-weight:bold; cursor:pointer; font-size:0.85rem; text-align:left; }
+    .rec-menu button:last-child { border-bottom:0; }
+    .rec-menu button.sel { color:#93c5fd; background:#1e293b; }
     .btn-recipe.active { background: #2563eb; color: #ffffff; border-color: #3b82f6; }
     .btn-calc { width: 100%; padding: 14px; background: #10b981; color: #052e16; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; text-transform: uppercase; cursor: pointer; margin-top: 6px; }
     .btn-calc:hover { background: #059669; color: #ffffff; }
@@ -108,6 +113,28 @@
     .ec-leg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
     .ec-leg i.barra { height: 8px; width: 8px; background: rgba(74,222,128,0.45); }
     html.claro .ec-box { filter: invert(1) hue-rotate(180deg); }
+    .res-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+    .res-nome { font-size: 1rem; font-weight: bold; color: #e5e7eb; }
+    .res-fase { font-size: 0.72rem; font-weight: bold; letter-spacing: 0.04em; }
+    .res-tl { background: #12151c; border-radius: 10px; padding: 8px 6px 2px; }
+    .res-tl svg { width: 100%; height: auto; display: block; }
+    .res-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px; font-size: 0.64rem; color: #9ca3af; margin: 6px 0 8px; }
+    .res-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+    .res-av { border-left: 3px solid; background: #12151c; border-radius: 8px; padding: 7px 10px; font-size: 0.74rem; color: #d1d5db; margin-bottom: 6px; line-height: 1.35; }
+    .res-tile u { text-decoration: none; color: #9ca3af; font-size: 0.58rem; }
+    .rec-top input.rec-combo { margin: 0; padding: 1px 6px; font-size: 0.68rem; font-weight: bold; background: #151c18; border-color: #3a4a42; width: 150px; }
+    .res-sub { font-size: 0.66rem; font-weight: bold; letter-spacing: 0.06em; color: #9ca3af; margin: 12px 0 6px; }
+    .res-cmp { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+    .res-cmp th { text-align: left; font-size: 0.62rem; color: #9ca3af; padding: 4px 6px; border-bottom: 1px solid #2a3140; }
+    .res-cmp td { padding: 6px; border-bottom: 1px solid #1f2430; color: #d1d5db; }
+    .res-cmp tr.atual td { color: #fff; font-weight: bold; background: #12151c; }
+    .res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .res-tile { background: #12151c; border-radius: 10px; padding: 8px 6px; text-align: center; }
+    .res-tile b { display: block; font-size: 1.05rem; color: #e5e7eb; }
+    .res-tile span { display: block; font-size: 0.6rem; color: #9ca3af; margin-top: 2px; letter-spacing: 0.03em; }
+    .res-tile small { font-size: 0.65rem; color: #9ca3af; font-weight: normal; }
+    .res-tl text.sem { }
+    html.claro .res-tl { filter: invert(1) hue-rotate(180deg); }
     .extra-menu.aberto { display: flex; }
     .extra-menu button { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #d1d5db; font-size: 0.7rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
     .extra-menu button.arm { border-color: #f87171; color: #f87171; }
@@ -165,10 +192,6 @@
     .seg button:last-child { border-radius: 0 6px 6px 0; border-left: none; }
     .seg button.on { background: #2f6f4a; border-color: #4ade80; color: #ffffff; }
     .vazio { color: #6b7280; font-size: 0.88rem; }
-    .fotos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .foto { position: relative; width: 70px; height: 70px; }
-    .foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
-    .foto button { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: none; background: #111827; color: #fff; cursor: pointer; font-size: 0.8rem; line-height: 1; padding: 0; }
     .linha-in { display: flex; gap: 8px; }
     .linha-in input[type=text] { margin-bottom: 0; }
     .btn-peq { flex: none; padding: 0 14px; border-radius: 6px; border: none; background: #2f6f4a; color: #fff; font-weight: bold; cursor: pointer; }
@@ -188,7 +211,13 @@
 
     <div class="recipe-toggle">
       <button type="button" id="btnRecKroma" class="btn-recipe active" onclick="selecionarReceita('kroma')">Receita KROMA</button>
-      <button type="button" id="btnRecAthena" class="btn-recipe" onclick="selecionarReceita('athena')">Athena Pro Convertida</button>
+      <button type="button" id="btnRecAthena" class="btn-recipe" onclick="alternarMenuRec()">Athena Pro Convertida &#9662;</button>
+      <div class="rec-menu" id="recMenu">
+        <button type="button" id="recOpAthena" onclick="selecionarReceita('athena')">Athena Pro Convertida</button>
+        <button type="button" id="recOpEasy" onclick="selecionarReceita('easycoco')">EasyCoco</button>
+        <button type="button" id="recOpKs" onclick="selecionarReceita('ks')">King Solomon Convertida</button>
+        <button type="button" id="recOpAn" onclick="selecionarReceita('an')">Advanced Nutrients Convertida</button>
+      </div>
     </div>
 
     <div class="grid-inputs">
@@ -348,7 +377,7 @@
       <div class="warn" id="dissolveOrder"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="cardFrascos">
       <h2><span id="nFrascos">5</span> Frascos Concentrados <span class="vol-sel">Pote <select id="volFrasco" onchange="mudarVolFrasco(this.value)"><option value="100">100 mL</option><option value="250" selected>250 mL</option><option value="500">500 mL</option><option value="1000">1 Litro</option></select></span></h2>
       <table>
         <thead>
@@ -368,12 +397,18 @@
     </div>
   </div>
 
+  <div class="card" id="resPainel" style="display:none">
+    <h2>Resumo da Planta</h2>
+    <div id="resumoBox"></div>
+  </div>
+
   <div class="card">
     <h2>Notas</h2>
     <textarea class="notes" id="notas" style="min-height:130px;" placeholder="Escreva suas anotações aqui..."></textarea>
   </div>
 </div>
 
+<datalist id="listaRec"><option value="KROMA"><option value="Athena Pro"><option value="EasyCoco"><option value="King Solomon"><option value="Advanced Nutrients"></datalist>
 <script>
   var SOL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   var LUA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
@@ -399,18 +434,97 @@
     calcular();
   }
 
+  var KS_FASES = [
+    ['ks_veg', 'Veg', 'Veg', 5.0, 2.5, 1250, 'veg', 'Vegetativo (Estímulo Vegetativo)'],
+    ['ks_b1', 'Bloom 1-2', 'Veg', 5.0, 2.5, 1250, 'stretch', 'Floração Sem. 1-2 — Stretch (Generativo)'],
+    ['ks_b3', 'Bloom 3', 'Bloom', 6.0, 2.8, 1400, 'stretch', 'Floração Sem. 3 — Stretch (Generativo)'],
+    ['ks_b4', 'Bloom 4-5', 'Bloom', 6.0, 2.8, 1400, 'bulk', 'Floração Sem. 4-5 — Bulking (Vegetativo)'],
+    ['ks_b6', 'Bloom 6', 'Bloom', 5.0, 2.5, 1250, 'bulk', 'Floração Sem. 6 — Bulking (Vegetativo)'],
+    ['ks_b7', 'Bloom 7', 'Bloom', 4.0, 2.0, 1000, 'bulk', 'Floração Sem. 7 — Bulking (Vegetativo)'],
+    ['ks_b8', 'Bloom 8', 'Bloom', 3.0, 1.5, 750, 'ripen', 'Floração Sem. 8 — Maturação (Generativo)'],
+    ['ks_flush', 'Colheita (flush)', 'Flush', 0, null, 0, 'ripen', 'Floração Sem. 9 — Maturação, Colheita (Flush)']
+  ];
+  var GAL = 3.78541;
+  // Doses convertidas (g/L no EC de referencia): [Ca, KNO3, MKP, MgSO4, K2SO4, Micromix]
+  var KS_DOSES = {
+    ks_clone: [0.79, 0, 0.41, 0.50, 0.10, 0.040],
+    ks_veg: [0.99, 0, 0.51, 0.63, 0.12, 0.050],
+    ks_b1: [0.99, 0, 0.51, 0.63, 0.12, 0.050],
+    ks_b2: [0.99, 0, 0.51, 0.63, 0.12, 0.050],
+    ks_b3: [1.19, 0, 0.69, 0.76, 0.12, 0.056],
+    ks_b4: [1.19, 0, 0.69, 0.76, 0.12, 0.056],
+    ks_b5: [1.19, 0, 0.69, 0.76, 0.12, 0.056],
+    ks_b6: [1.00, 0, 0.57, 0.64, 0.10, 0.050],
+    ks_b7: [0.80, 0, 0.46, 0.51, 0.08, 0.040],
+    ks_b8: [0.60, 0, 0.34, 0.38, 0.06, 0.030],
+    ks_flush: [0, 0, 0, 0, 0, 0]
+  };
+  // Advanced Nutrients pH Perfect (Grow + Micro + Bloom, 1:1:1): [chave, nome, '', mL/L de cada parte, null, 0, estagio de rega, rotulo]
+  var AN_FASES = [
+    ['an_v1', 'Veg sem. 1', 'AN', 1, null, 0, 'veg', 'Vegetativo — Sem. 1'],
+    ['an_v2', 'Veg sem. 2', 'AN', 2, null, 0, 'veg', 'Vegetativo — Sem. 2'],
+    ['an_v3', 'Veg sem. 3', 'AN', 3, null, 0, 'veg', 'Vegetativo — Sem. 3'],
+    ['an_v4', 'Veg sem. 4', 'AN', 4, null, 0, 'veg', 'Vegetativo — Sem. 4'],
+    ['an_b13', 'Floração 1-3', 'AN', 4, null, 0, 'stretch', 'Floração Sem. 1-3 — Stretch (Generativo)'],
+    ['an_b47', 'Floração 4-7', 'AN', 4, null, 0, 'bulk', 'Floração Sem. 4-7 — Bulking (Vegetativo)'],
+    ['an_flush', 'Flush', 'Flush', 0, null, 0, 'ripen', 'Floração Sem. 8-9 — Maturação (Flush)']
+  ];
+  // g/L de cada sal por mL/L de cada parte (convertido das fichas de seguranca)
+  var AN_POR_ML = { ca: 0.123, kno3: 0.163, mkp: 0.058, mgso4: 0.164, micro: 0.015 };
+  function faseDe(lista, v) { var i; for (i = 0; i < lista.length; i++) { if (lista[i][0] === v) { return lista[i]; } } return null; }
+  function ksFase(v) { return faseDe(KS_FASES, v) || faseDe(AN_FASES, v); }
+  function estagioRaw() { return document.getElementById('stage').value; }
+  function estagioApp() {
+    var v = estagioRaw(), f = ksFase(v);
+    return f ? f[6] : v;
+  }
+  function montarEstagios(rec) {
+    var sel = document.getElementById('stage'), atual = estagioApp(), html = '', i;
+    if (rec === 'ks' || rec === 'an') {
+      var lista = rec === 'ks' ? KS_FASES : AN_FASES;
+      var padrao = rec === 'ks' ? { veg: 'ks_veg', stretch: 'ks_b1', bulk: 'ks_b4', ripen: 'ks_b8' } : { veg: 'an_v4', stretch: 'an_b13', bulk: 'an_b47', ripen: 'an_flush' };
+      for (i = 0; i < lista.length; i++) { html += '<option value="' + lista[i][0] + '">' + lista[i][7] + '</option>'; }
+      sel.innerHTML = html;
+      sel.value = padrao[atual] || lista[0][0];
+    } else if (ksFase(sel.value)) {
+      sel.innerHTML = ESTAGIOS_APP;
+      sel.value = atual;
+    }
+  }
+  var ESTAGIOS_APP = document.getElementById('stage').innerHTML;
+
   function getDadosReceita(rec, st) {
+    if (rec === 'an') {
+      var fa = faseDe(AN_FASES, st);
+      if (!fa) { fa = faseDe(AN_FASES, { veg: 'an_v4', stretch: 'an_b13', bulk: 'an_b47', ripen: 'an_flush' }[ksFase(st) ? ksFase(st)[6] : st] || 'an_v4'); }
+      var m = fa[3];
+      var rd = function (x) { return Math.round(x * 100) / 100; };
+      return { ecRef: m > 0 ? Math.round(m * 0.5 * 100) / 100 : null, ecEstimado: m > 0, ca: rd(AN_POR_ML.ca * m), kno3: rd(AN_POR_ML.kno3 * m), mkp: rd(AN_POR_ML.mkp * m), mgso4: rd(AN_POR_ML.mgso4 * m), k2so4: 0, micro: Math.round(AN_POR_ML.micro * m * 1000) / 1000, green: 0, fase: fa[1], prod: fa[2], mlParte: m, an: true };
+    }
+    if (rec === 'ks') {
+      var f = faseDe(KS_FASES, st);
+      if (!f) { f = faseDe(KS_FASES, { veg: 'ks_veg', stretch: 'ks_b1', bulk: 'ks_b4', ripen: 'ks_b8' }[ksFase(st) ? ksFase(st)[6] : st] || 'ks_veg'); }
+      var d = KS_DOSES[f[0]] || [0, 0, 0, 0, 0, 0];
+      return { ecRef: f[4], ca: d[0], kno3: d[1], mkp: d[2], mgso4: d[3], k2so4: d[4], micro: d[5], green: 0, ppm: f[5], fase: f[1], prod: f[2], ks: true };
+    }
+    if (ksFase(st)) { st = ksFase(st)[6]; }
+    if (rec === 'easycoco') {
+      if (st === 'stretch') { return { ecRef: null, a: 1.25, b: 1.25, c: 0.25, fase: 'Início de flora' }; }
+      if (st === 'bulk') { return { ecRef: null, a: 1.00, b: 1.00, c: 0.50, fase: 'Meio de flora' }; }
+      if (st === 'ripen') { return { ecRef: null, a: 0.50, b: 0.50, c: 0.50, fase: 'Final de flora' }; }
+      return { ecRef: null, a: 1.00, b: 1.00, c: 0.20, fase: 'Vega' };
+    }
     if (rec === 'athena') {
       if (st === 'stretch') {
-        return { ecRef: 2.40, ca: 0.69, kno3: 0.08, mkp: 0.36, mgso4: 0.53, k2so4: 0.44, micro: 0.025, green: 0.00 };
+        return { ecRef: 2.40, ca: 0.69, kno3: 0.08, mkp: 0.36, mgso4: 0.53, k2so4: 0.44, micro: 0.050, green: 0.00 };
       }
       if (st === 'bulk') {
-        return { ecRef: 2.40, ca: 0.69, kno3: 0.08, mkp: 0.36, mgso4: 0.53, k2so4: 0.44, micro: 0.025, green: 0.00 };
+        return { ecRef: 2.40, ca: 0.69, kno3: 0.08, mkp: 0.36, mgso4: 0.53, k2so4: 0.44, micro: 0.050, green: 0.00 };
       }
       if (st === 'ripen') {
-        return { ecRef: 1.80, ca: 0.52, kno3: 0.06, mkp: 0.27, mgso4: 0.40, k2so4: 0.33, micro: 0.019, green: 0.00 };
+        return { ecRef: 1.80, ca: 0.52, kno3: 0.06, mkp: 0.27, mgso4: 0.40, k2so4: 0.33, micro: 0.038, green: 0.00 };
       }
-      return { ecRef: 2.20, ca: 0.68, kno3: 0.19, mkp: 0.22, mgso4: 0.51, k2so4: 0.29, micro: 0.024, green: 0.00 };
+      return { ecRef: 2.20, ca: 0.68, kno3: 0.19, mkp: 0.22, mgso4: 0.51, k2so4: 0.29, micro: 0.048, green: 0.00 };
     }
     if (st === 'stretch') {
       return { ecRef: 2.67, ca: 1.12, kno3: 0.50, mkp: 0.50, mgso4: 0.80, micro: 0.06, green: 0.00 };
@@ -492,18 +606,34 @@
   function selecionarReceita(rec) {
     receitaAtual = rec;
     document.getElementById('btnRecKroma').className = rec === 'kroma' ? 'btn-recipe active' : 'btn-recipe';
-    document.getElementById('btnRecAthena').className = rec === 'athena' ? 'btn-recipe active' : 'btn-recipe';
-    var st = document.getElementById('stage').value;
-    var dados = getDadosReceita(rec, st);
-    document.getElementById('targetEc').value = dados.ecRef.toFixed(2);
+    document.getElementById('btnRecAthena').className = rec !== 'kroma' ? 'btn-recipe active' : 'btn-recipe';
+    document.getElementById('btnRecAthena').innerHTML = (rec === 'easycoco' ? 'EasyCoco' : (rec === 'ks' ? 'King Solomon Convertida' : (rec === 'an' ? 'Advanced Nutrients Convertida' : 'Athena Pro Convertida'))) + ' &#9662;';
+    document.getElementById('recOpKs').className = rec === 'ks' ? 'sel' : '';
+    document.getElementById('recOpAn').className = rec === 'an' ? 'sel' : '';
+    montarEstagios(rec);
+    document.getElementById('recOpAthena').className = rec === 'athena' ? 'sel' : '';
+    document.getElementById('recOpEasy').className = rec === 'easycoco' ? 'sel' : '';
+    document.getElementById('recMenu').style.display = 'none';
+    var dados = getDadosReceita(rec, estagioRaw());
+    aplicarPadroesRega(estagioApp());
+    document.getElementById('targetEc').value = dados.ecRef ? dados.ecRef.toFixed(2) : '';
     calcular();
   }
 
+  document.addEventListener('click', function (e) {
+    var m = document.getElementById('recMenu');
+    if (m && m.style.display === 'flex' && !e.target.closest('.recipe-toggle')) { m.style.display = 'none'; }
+  });
+
+  function alternarMenuRec() {
+    var m = document.getElementById('recMenu');
+    m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+  }
+
   function aoMudarEstagio() {
-    var st = document.getElementById('stage').value;
-    aplicarPadroesRega(st);
-    var dados = getDadosReceita(receitaAtual, st);
-    document.getElementById('targetEc').value = dados.ecRef.toFixed(2);
+    aplicarPadroesRega(estagioApp());
+    var dados = getDadosReceita(receitaAtual, estagioRaw());
+    document.getElementById('targetEc').value = dados.ecRef ? dados.ecRef.toFixed(2) : '';
     calcular();
   }
 
@@ -525,7 +655,7 @@
   }
 
   function calcular() {
-    var st = document.getElementById('stage').value;
+    var st = estagioApp();
     var potVol = parseFloat(document.getElementById('potVolume').value) || 3;
     var potCount = parseInt(document.getElementById('potCount').value, 10) || 4;
     var flow = parseFloat(document.getElementById('dripperFlow').value) || 2;
@@ -550,8 +680,8 @@
     rCfg.p1TotalPct = p1Pct / 100;
     rCfg.p2TotalPct = p2Pct / 100;
     rCfg.note = rCfg.note.replace(/\d+% vaso/, p1Pct + '% vaso');
-    var nCfg = getDadosReceita(receitaAtual, st);
-    var fator = targetEc / nCfg.ecRef;
+    var nCfg = getDadosReceita(receitaAtual, estagioRaw());
+    var fator = nCfg.ecRef ? targetEc / nCfg.ecRef : 1;
 
     var fotoMin = rCfg.foto * 60;
     var corteP3Min = fotoMin - 180;
@@ -628,32 +758,60 @@
       '<tr><td><b>P3</b></td><td>' + corteStr + ' &rarr; ' + lightsOn + '</td><td>Corte 3h antes OFF (' + offStr + ')</td></tr>';
 
     // Tabela de Pó
-    var caGl = nCfg.ca * fator;
-    var kno3Gl = nCfg.kno3 * fator;
-    var mkpGl = nCfg.mkp * fator;
-    var mgGl = nCfg.mgso4 * fator;
-    var microGl = nCfg.micro * fator;
-    var greenGl = nCfg.green * fator;
+    var easy = receitaAtual === 'easycoco';
+    var ks = receitaAtual === 'ks';
+    var an = receitaAtual === 'an';
+    var caGl = (nCfg.ca || 0) * fator;
+    var kno3Gl = (nCfg.kno3 || 0) * fator;
+    var mkpGl = (nCfg.mkp || 0) * fator;
+    var mgGl = (nCfg.mgso4 || 0) * fator;
+    var microGl = (nCfg.micro || 0) * fator;
+    var greenGl = (nCfg.green || 0) * fator;
     var k2so4Gl = (nCfg.k2so4 || 0) * fator;
 
     var linhaPo = function (n, nome, g, dec) { return '<tr><td><b>' + n + 'º</b></td><td>' + nome + '</td><td><strong>' + g.toFixed(dec) + ' g/L</strong></td><td><strong>' + (g * tank).toFixed(2) + ' g</strong></td></tr>'; };
-    var itensPo = [
-      ['Nitrato de Calcio (Haifa Cal Prime)', caGl, 2],
-      ['Nitrato de Potassio (Haifa)', kno3Gl, 2],
-      ['Sulfato de Magnesio', mgGl, 2]
-    ];
-    if (k2so4Gl > 0) { itensPo.push(['Sulfato de Potassio', k2so4Gl, 2]); }
-    itensPo.push(['MKP (Fosfato Monopotassico)', mkpGl, 2]);
-    itensPo.push(['Micromix (Rigrantec)', microGl, 3]);
-    if (greenGl > 0) { itensPo.push(['Calcio Green Plus (Greenhas)', greenGl, 2]); }
+    var itensPo;
+    if (easy) {
+      itensPo = [['EasyCoco Parte A', nCfg.a, 2], ['EasyCoco Parte B', nCfg.b, 2], ['EasyCoco Parte C', nCfg.c, 2]];
+    } else {
+      itensPo = [
+        ['Nitrato de Calcio (Haifa Cal Prime)', caGl, 2]
+      ];
+      if (greenGl > 0) { itensPo.push(['Cálcio Haifa Cal Absolute', greenGl, 2]); }
+      if (kno3Gl > 0) { itensPo.push(['Nitrato de Potassio (Haifa)', kno3Gl, 2]); }
+      itensPo.push(['Sulfato de Magnesio', mgGl, 2]);
+      if (k2so4Gl > 0) { itensPo.push(['Sulfato de Potassio', k2so4Gl, 2]); }
+      itensPo.push(['MKP (Fosfato Monopotassico)', mkpGl, 2]);
+      itensPo.push(['Micromix (Rigrantec)', microGl, 3]);
+    }
     var rowsPo = '', ordTxt = '<strong>Ordem de Dissolucao:</strong> ', pi;
     for (pi = 0; pi < itensPo.length; pi++) {
       rowsPo += linhaPo(pi + 1, itensPo[pi][0], itensPo[pi][1], itensPo[pi][2]);
       ordTxt += (pi ? ' &rarr; ' : '') + (pi + 1) + 'º ' + itensPo[pi][0];
     }
     ordTxt += ' &rarr; pH por ultimo.';
+    if (an) {
+      if (nCfg.prod === 'Flush') {
+        rowsPo = '<tr><td colspan="4">Sem fertilizante nesta fase (0 g/L).</td></tr>';
+        ordTxt = '<strong>Fase Advanced Nutrients:</strong> ' + nCfg.fase + '. Semana de flush: apenas agua, sem fertilizante.';
+      } else {
+        ordTxt += '<br><strong>Referencia do fabricante:</strong> pH Perfect Grow, Micro e Bloom na proporcao 1:1:1, ' + nCfg.mlParte + ' mL/L de cada parte (' + nCfg.fase + ').' + (nCfg.ecEstimado ? '<br><strong>EC estimado:</strong> cerca de 0,5 mS/cm por mL/L de cada parte, calculado a partir dos sais. Não é um valor do fabricante; confira com o seu medidor.' : '');
+      }
+    }
+    if (ks) {
+      if (nCfg.prod === 'Flush') {
+        rowsPo = '<tr><td colspan="4">Sem fertilizante nesta fase (0 g/L).</td></tr>';
+        ordTxt = '<strong>Fase King Solomon:</strong> ' + nCfg.fase + '. Semana de colheita: apenas agua (flush), sem fertilizante.';
+      } else {
+        ordTxt += '<br><strong>Fase King Solomon:</strong> ' + nCfg.fase + ' (alvo do fabricante: ' + nCfg.ppm + ' ppm na escala 500 | pH 5,4 - 5,8).';
+      }
+    }
+    if (easy) {
+      ordTxt = '<strong>Fase EasyCoco:</strong> ' + nCfg.fase + '. <strong>Ordem de Dissolucao:</strong> dilua a Parte A por completo antes de adicionar B e C &rarr; pH por ultimo.<br>Regue sempre com volume suficiente para escoar, exceto na ultima semana antes da colheita (so agua, 0 g/L). Em plantas com mais de 8 semanas de floracao, acrescente a fase Meio de Flora.';
+    }
 
-    document.getElementById('recTitle').textContent = receitaAtual === 'kroma' ? 'Receita KROMA' : 'Athena Pro Convertida';
+    document.getElementById('recTitle').textContent = receitaAtual === 'kroma' ? 'Receita KROMA' : (easy ? 'EasyCoco' : (ks ? 'King Solomon Convertida' : (an ? 'Advanced Nutrients Convertida' : 'Athena Pro Convertida')));
+    document.getElementById('cardFrascos').style.display = (easy || ((ks || an) && nCfg.prod === 'Flush')) ? 'none' : '';
     document.getElementById('tankLabel').textContent = tank + ' L';
     document.getElementById('powderTable').innerHTML = rowsPo;
     document.getElementById('dissolveOrder').innerHTML = ordTxt;
@@ -674,11 +832,11 @@
 
     var linhaFr = function (L, desc, ml) { return '<tr><td><b>Frasco ' + L + '</b></td><td>' + desc + '</td><td><strong>' + String(ml.toFixed(2)).replace(/0$/, '') + ' mL/L</strong></td><td><strong>' + Number((ml * tank).toFixed(1)) + ' mL</strong></td><td class=\"rende\"><strong>' + Number((volFrasco / ml).toFixed(1)) + '</strong><small>L</small></td></tr>'; };
     var mlF = snapMl(k2so4Gl / 0.080);
-    var itensFr = [
-      [gf(140.00) + 'g Nitrato Calcio (Cal Prime) &mdash; 500x', mlA],
-      [gf(50.00) + 'g Nitrato Potassio &mdash; 400x', mlB],
-      [gf(100.00) + 'g Sulfato de Magnesio &mdash; 500x', mlC]
-    ];
+    var mlG = snapMl(greenGl / 0.100);
+    var itensFr = [[gf(140.00) + 'g Nitrato Calcio (Cal Prime) &mdash; 500x', mlA]];
+    if (greenGl > 0) { itensFr.push([gf(25.00) + 'g Calcio Haifa Cal Absolute (100 g/L)', mlG]); }
+    if (kno3Gl > 0) { itensFr.push([gf(50.00) + 'g Nitrato Potassio &mdash; 400x', mlB]); }
+    itensFr.push([gf(100.00) + 'g Sulfato de Magnesio &mdash; 500x', mlC]);
     if (k2so4Gl > 0) { itensFr.push([gf(20.00) + 'g Sulfato de Potassio (80 g/L)', mlF]); }
     itensFr.push([gf(31.25) + 'g MKP (Fosfato Monopotassico) &mdash; 250x', mlD]);
     itensFr.push([gf(7.50) + 'g Micromix (Rigrantec) &mdash; 500x', mlE]);
@@ -686,8 +844,10 @@
     for (fi = 0; fi < itensFr.length; fi++) { htmlFr += linhaFr(String.fromCharCode(65 + fi), itensFr[fi][0], itensFr[fi][1]); }
     document.getElementById('bottlesTable').innerHTML = htmlFr;
 
-    document.getElementById('nFrascos').textContent = k2so4Gl > 0 ? '6' : '5';
-    document.getElementById('ordemFrascos').innerHTML = '1º Frasco A &rarr; 2º Frasco B &rarr; 3º Frasco C &rarr; 4º Frasco D &rarr; 5º Frasco E' + (k2so4Gl > 0 ? ' &rarr; 6º Frasco F' : '') + ' &rarr; pH por último.';
+    document.getElementById('nFrascos').textContent = String(itensFr.length);
+    var ordFr = '';
+    for (fi = 0; fi < itensFr.length; fi++) { ordFr += (fi ? ' &rarr; ' : '') + (fi + 1) + 'º Frasco ' + String.fromCharCode(65 + fi); }
+    document.getElementById('ordemFrascos').innerHTML = ordFr + ' &rarr; pH por último.';
 
     // Gráfico SVG - estilo referência (curva de VWC%, sem linhas de EC)
     var W = 860, H = 440, padL = 16, padR = 16;
@@ -919,6 +1079,7 @@
   var limparArmado = false;
   var excluirArmado = false;
   var ecAberto = false;
+  var resumoAberto = true;
   var msgMenu = '';
   function alternarEc() { ecAberto = !ecAberto; renderSemana(); }
 
@@ -993,6 +1154,158 @@
     var t = 0, i;
     for (i = 0; i < m.length; i++) { t += parseFloat(m[i]); }
     return t / m.length;
+  }
+
+  function renderResumo() {
+    var box = document.getElementById('resumoBox');
+    var dt = function (k) { var q = k.split('-'); return new Date(parseInt(q[0], 10), parseInt(q[1], 10) - 1, parseInt(q[2], 10)); };
+    var hoje = dt(chaveDia(new Date()));
+    var cnt = { agua: 0, repel: 0, poda: 0, treino: 0 }, k, j, tk, pr, kColh = '', kCura = '', peso = 0;
+    var eIn = [], eOut = [], runs = [], marcos = [], regasEc = [], recCnt = {}, recUlt = '', recUltK = '', pesoCura = 0;
+    for (k in dadosDias) {
+      if (!Object.prototype.hasOwnProperty.call(dadosDias, k)) { continue; }
+      for (j = 0; j < dadosDias[k].tasks.length; j++) {
+        tk = dadosDias[k].tasks[j]; pr = tk.params || {};
+        if (cnt[tk.tipo] !== undefined) { cnt[tk.tipo]++; }
+        if (tk.tipo === 'poda' || tk.tipo === 'treino' || tk.tipo === 'repel') { marcos.push({ k: k, tipo: tk.tipo }); }
+        if (tk.tipo === 'agua') {
+          var a = numDe(pr.ecin), b = numDe(pr.ecout), c = numDe(pr.runoff);
+          if (a !== null) { eIn.push(a); } if (b !== null) { eOut.push(b); } if (c !== null) { runs.push(c); }
+          if (a !== null && b !== null) { regasEc.push({ k: k, d: b - a, o: b }); }
+          var rc = pr.receita === 'outra' ? ((pr.receitaNome || '').trim() || 'Outra') : (['athena', 'easycoco', 'ks', 'an'].indexOf(pr.receita) >= 0 ? pr.receita : 'kroma');
+          recCnt[rc] = (recCnt[rc] || 0) + 1;
+          if (!recUltK || k >= recUltK) { recUltK = k; recUlt = rc; }
+        }
+        if (tk.tipo === 'colheita') { if (!kColh || k < kColh) { kColh = k; } var pz = numDe(pr.peso); if (pz !== null) { peso += pz; } }
+        if (tk.tipo === 'cura') { if (!kCura || k < kCura) { kCura = k; } var pc = numDe(pr.peso); if (pc !== null) { pesoCura += pc; } }
+      }
+    }
+    var med = function (v, d) { if (!v.length) { return '—'; } var t = 0, i; for (i = 0; i < v.length; i++) { t += v[i]; } return (t / v.length).toFixed(d).replace('.', ','); };
+    var nomeP = (document.getElementById('nomePlanta').value || '').trim() || 'Planta';
+    if (!inicioCultivo && !inicioFlora) {
+      box.innerHTML = '<div class="ec-box"><div class="vazio">Defina as datas de Vega e Flora (toque no canto superior direito do calendário) para ver a linha do tempo.</div></div>';
+      return;
+    }
+    var segs = [], d0 = inicioCultivo ? dt(inicioCultivo) : dt(inicioFlora);
+    var dF = inicioFlora ? dt(inicioFlora) : null, dC = kColh ? dt(kColh) : null, dU = kCura ? dt(kCura) : null;
+    var fim = hoje;
+    if (dU && dU > fim) { fim = dU; }
+    var pontos = [['Vega', '#4ade80', d0]];
+    if (dF && dF >= d0) { pontos.push(['Flora', '#fb923c', dF]); }
+    if (dC) { pontos.push(['Secagem', '#facc15', dC]); }
+    if (dU) { pontos.push(['Cura', '#c084fc', dU]); }
+    var fimCiclo = (dU && dU > hoje) ? dU : hoje;
+    var diasMax = Math.max(1, Math.round((fimCiclo - d0) / 86400000) + 1);
+    var i;
+    var fase = 'Antes do início', corF = '#9ca3af', diaF = 0;
+    for (i = 0; i < pontos.length; i++) {
+      var ini = pontos[i][2], nx = (i + 1 < pontos.length) ? pontos[i + 1][2] : new Date(fimCiclo.getTime() + 86400000);
+      var fimSeg = nx > new Date(fimCiclo.getTime() + 86400000) ? new Date(fimCiclo.getTime() + 86400000) : nx;
+      segs.push({ n: pontos[i][0], c: pontos[i][1], a: Math.round((ini - d0) / 86400000), b: Math.round((fimSeg - d0) / 86400000), ini: ini });
+      if (hoje >= ini) { fase = pontos[i][0]; corF = pontos[i][1]; diaF = Math.round((hoje - ini) / 86400000) + 1; }
+    }
+    var W = 600, H = 92, L = 10, R = 10, pw = W - L - R, yb = 42, hb = 20;
+    var X = function (d) { return L + d / diasMax * pw; };
+    var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">';
+    var passoSem = diasMax > 140 ? 4 : (diasMax > 70 ? 2 : 1), w;
+    for (w = 0; w * 7 <= diasMax; w += passoSem) {
+      g += '<line x1="' + X(w * 7).toFixed(1) + '" x2="' + X(w * 7).toFixed(1) + '" y1="' + (yb + hb + 2) + '" y2="' + (yb + hb + 6) + '" stroke="#4b5563"/>';
+      g += '<text x="' + X(w * 7).toFixed(1) + '" y="' + (yb + hb + 17) + '" fill="#6b7280" font-size="9" text-anchor="middle">' + (w + 1) + '</text>';
+    }
+    for (i = 0; i < segs.length; i++) {
+      var x1 = X(segs[i].a), x2 = X(segs[i].b), wd = Math.max(2, x2 - x1 - 1.5);
+      g += '<rect x="' + x1.toFixed(1) + '" y="' + yb + '" width="' + wd.toFixed(1) + '" height="' + hb + '" rx="5" fill="' + segs[i].c + '" fill-opacity="0.85"><title>' + segs[i].n + ' · ' + (segs[i].b - segs[i].a) + ' dias</title></rect>';
+      var txtSeg = segs[i].n + ' · ' + (segs[i].b - segs[i].a) + 'd';
+      if (wd > txtSeg.length * 6.4 + 10) { g += '<text x="' + (x1 + wd / 2).toFixed(1) + '" y="' + (yb + 14) + '" fill="#10151c" font-size="10" font-weight="bold" text-anchor="middle">' + segs[i].n + ' · ' + (segs[i].b - segs[i].a) + 'd</text>'; }
+    }
+    var cm = { poda: '#a78bfa', treino: '#38bdf8', repel: '#34d399' };
+    marcos.forEach(function (m) {
+      var dd = Math.round((dt(m.k) - d0) / 86400000);
+      if (dd < 0 || dd > diasMax) { return; }
+      g += '<circle cx="' + X(dd + 0.5).toFixed(1) + '" cy="' + (yb - 9) + '" r="4" fill="' + cm[m.tipo] + '"><title>' + TIPOS[m.tipo].nome + ' · ' + m.k.split('-').reverse().slice(0, 2).join('/') + '</title></circle>';
+    });
+    var hx = X(Math.round((hoje - d0) / 86400000) + 0.5);
+    if (hx >= L && hx <= W - R) {
+      g += '<line x1="' + hx.toFixed(1) + '" x2="' + hx.toFixed(1) + '" y1="' + (yb - 4) + '" y2="' + (yb + hb + 3) + '" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>';
+      g += '<text x="' + Math.min(W - 16, Math.max(16, hx)).toFixed(1) + '" y="' + (yb - 20) + '" fill="#f8fafc" font-size="9" font-weight="bold" text-anchor="middle">hoje</text>';
+    }
+    g += '</svg>';
+    var diaCiclo = Math.max(0, Math.round((hoje - d0) / 86400000) + 1);
+    var fasesTxt = fase === 'Antes do início' ? fase : fase + ' · dia ' + diaF + ' (sem ' + (Math.floor((diaF - 1) / 7) + 1) + ')';
+    var h = '<div class="res-top"><span class="res-nome">' + nomeP.replace(/</g, '&lt;') + '</span><span class="res-fase" style="color:' + corF + '">' + fasesTxt.toUpperCase() + '</span></div>';
+    h += '<div class="res-tl">' + g + '</div>';
+    h += '<div class="res-leg"><span><i style="background:#4ade80"></i>Vega</span><span><i style="background:#fb923c"></i>Flora</span><span><i style="background:#facc15"></i>Secagem</span><span><i style="background:#c084fc"></i>Cura</span><span><i style="background:#a78bfa;border-radius:50%"></i>Poda</span><span><i style="background:#38bdf8;border-radius:50%"></i>Treino</span><span><i style="background:#34d399;border-radius:50%"></i>Foliar</span></div>';
+    var T = function (v, r) { return '<div class="res-tile"><b>' + v + '</b><span>' + r + '</span></div>'; };
+    var avisos = '';
+    var av = function (cor, txt) { return '<div class="res-av" style="border-color:' + cor + '">' + txt + '</div>'; };
+    regasEc.sort(function (x, y) { return x.k < y.k ? -1 : 1; });
+    if (regasEc.length) {
+      var ult = regasEc.slice(-3), sd = 0;
+      for (i = 0; i < ult.length; i++) { sd += ult[i].d; }
+      sd /= ult.length;
+      var sdt = (sd >= 0 ? '+' : '') + sd.toFixed(2).replace('.', ',');
+      if (sd > 0.5) { avisos += av('#f87171', '<b>Atenção:</b> EC de saída ' + sdt + ' acima da entrada nas últimas regas. Possível acúmulo de sal; considere um runoff maior ou uma rega só com água.'); }
+      else if (sd < -0.3) { avisos += av('#fbbf24', 'EC de saída ' + sdt + ' abaixo da entrada nas últimas regas. A planta está consumindo mais do que recebe.'); }
+      else { avisos += av('#4ade80', 'EC de saída ' + sdt + ' em relação à entrada nas últimas regas. Dentro do esperado.'); }
+    }
+    var d7 = new Date(hoje.getTime() - 7 * 86400000), d14 = new Date(hoje.getTime() - 14 * 86400000), r1 = [], r2 = [];
+    regasEc.forEach(function (x) { var dd = dt(x.k); if (dd > d7 && dd <= hoje) { r1.push(x.o); } else if (dd > d14 && dd <= d7) { r2.push(x.o); } });
+    var tend = '';
+    if (r1.length && r2.length) {
+      var m1 = r1.reduce(function (p, q) { return p + q; }, 0) / r1.length, m2 = r2.reduce(function (p, q) { return p + q; }, 0) / r2.length, df = m1 - m2;
+      tend = (Math.abs(df) < 0.1 ? '→ estável' : (df > 0 ? '↑ subindo ' : '↓ caindo ') + Math.abs(df).toFixed(2).replace('.', ',')) + ' vs semana anterior';
+    }
+    if (fase === 'Flora') {
+      var sem = Math.floor((diaF - 1) / 7) + 1, nome = sem <= 3 ? 'Stretch' : (sem <= 7 ? 'Bulk' : 'Maturação'), ate = sem <= 3 ? 3 : (sem <= 7 ? 7 : 9), rest = ate * 7 - diaF + 1;
+      avisos += (sem > 9) ? av('#fb923c', 'Flora passou da semana 9. Hora de planejar a colheita.') : av('#fb923c', nome + ' termina em <b>' + rest + (rest === 1 ? ' dia' : ' dias') + '</b> (fim da semana ' + ate + ').');
+    }
+    var RN = { kroma: 'KROMA', athena: 'Athena Pro', easycoco: 'EasyCoco', ks: 'King Solomon', an: 'Advanced Nutrients' }, rl = [], rk;
+    for (rk in recCnt) { if (Object.prototype.hasOwnProperty.call(recCnt, rk)) { rl.push(String(RN[rk] || rk).replace(/</g, '&lt;') + ' ×' + recCnt[rk]); } }
+    var rnome = function (c) { return RN[c] || String(c).replace(/</g, '&lt;'); };
+    if (recUlt) { avisos += av('#60a5fa', 'Receita atual: <b>' + rnome(recUlt) + '</b>' + (rl.length > 1 ? '<br><small style="color:#9ca3af">Regas por receita: ' + rl.join(' · ') + '</small>' : '')); }
+    h += avisos + '<div class="res-grid">' +
+      T(diaCiclo + ' <small>dias</small>', 'DE CICLO') + T(cnt.agua, 'REGAS') + T(cnt.repel + cnt.poda + cnt.treino, 'MANEJOS') +
+      T(med(eIn, 2), 'EC ENTRADA MÉDIA') + T(med(eOut, 2), 'EC SAÍDA MÉDIA' + (tend ? '<br><u>' + tend + '</u>' : '')) + T(med(runs, 0) + (runs.length ? ' <small>mL</small>' : ''), 'RUNOFF MÉDIO') + '</div>';
+    var gs = function (v) { return String(Math.round(v * 10) / 10).replace('.', ','); };
+    if (kColh) {
+      var dColhD = dt(kColh), dSecFim = kCura ? dt(kCura) : hoje, diasSec = Math.max(0, Math.round((dSecFim - dColhD) / 86400000));
+      var tl = [];
+      if (peso > 0) { tl.push(T(gs(peso) + ' <small>g</small>', 'PESO NA COLHEITA')); }
+      tl.push(T(diasSec + ' <small>dias</small>', kCura ? 'DE SECAGEM' : 'DE SECAGEM (EM CURSO)'));
+      if (kCura) {
+        var diasCura = Math.max(0, Math.round((hoje - dt(kCura)) / 86400000));
+        tl.push(T(diasCura + ' <small>dias</small>', 'DE CURA'));
+        if (pesoCura > 0) {
+          tl.push(T(gs(pesoCura) + ' <small>g</small>', 'PESO NA CURA'));
+          if (peso > 0) { tl.push(T(gs((1 - pesoCura / peso) * 100) + ' <small>%</small>', 'PERDA DE PESO')); }
+        }
+      }
+      var pf = pesoCura > 0 ? pesoCura : peso, diasCic = Math.max(1, Math.round((dSecFim - d0) / 86400000) + 1);
+      if (pf > 0) { tl.push(T(gs(pf / diasCic) + ' <small>g/dia</small>', 'POR DIA DE CICLO')); }
+      h += '<div class="res-sub">COLHEITA E SECAGEM</div><div class="res-grid">' + tl.join('') + '</div>';
+    }
+    // comparar plantas
+    var lin = [], ip, nPl = 0;
+    for (ip = 0; ip < plantas.length; ip++) { if (!plantasArq[ip]) { nPl++; } }
+    if (nPl > 1) {
+      for (ip = 0; ip < plantas.length; ip++) {
+        if (plantasArq[ip]) { continue; }
+        var sf = ip === 0 ? '' : '_p' + ip, dd2 = {}, ini2 = '', rg = 0, so = [], pe = 0, kk2, jj2;
+        if (ip === pIdx) { dd2 = dadosDias; ini2 = inicioCultivo || inicioFlora; }
+        else { try { dd2 = JSON.parse(localStorage.getItem('kromaL_dias' + sf) || '{}') || {}; ini2 = localStorage.getItem('kromaL_inicio' + sf) || localStorage.getItem('kromaL_flora' + sf) || ''; } catch (e) { dd2 = {}; } }
+        for (kk2 in dd2) {
+          if (!Object.prototype.hasOwnProperty.call(dd2, kk2) || !dd2[kk2].tasks) { continue; }
+          for (jj2 = 0; jj2 < dd2[kk2].tasks.length; jj2++) {
+            var t2 = dd2[kk2].tasks[jj2], p2 = t2.params || {};
+            if (t2.tipo === 'agua') { rg++; var o2 = numDe(p2.ecout); if (o2 !== null) { so.push(o2); } }
+            if (t2.tipo === 'colheita') { var z2 = numDe(p2.peso); if (z2 !== null) { pe += z2; } }
+          }
+        }
+        lin.push('<tr' + (ip === pIdx ? ' class="atual"' : '') + '><td>' + ((ip === pIdx ? nomeP : plantas[ip]) || ('Planta ' + (ip + 1))).replace(/</g, '&lt;') + '</td><td>' + (ini2 ? (Math.max(0, Math.round((hoje - dt(ini2)) / 86400000) + 1) + 'd') : '—') + '</td><td>' + rg + '</td><td>' + med(so, 2) + '</td><td>' + (pe > 0 ? gs(pe) + ' g' : '—') + '</td></tr>');
+      }
+      h += '<div class="res-sub">COMPARAR PLANTAS</div><table class="res-cmp"><thead><tr><th>Planta</th><th>Ciclo</th><th>Regas</th><th>EC saída</th><th>Peso</th></tr></thead><tbody>' + lin.join('') + '</tbody></table>';
+    }
+    box.innerHTML = h;
   }
 
   function renderEcGrafico() {
@@ -1134,7 +1447,6 @@
         if (r.poda) { r.tasks.push({ id: novoId(), tipo: 'poda', titulo: 'Poda', desc: '', chips: [], done: true }); }
         delete r.agua; delete r.poda;
       }
-      if (!r.fotos) { r.fotos = []; }
       var primeira = null, w;
       for (w = 0; w < r.tasks.length; w++) {
         if (r.tasks[w].tipo === 'poda') {
@@ -1197,7 +1509,7 @@
 
   function getDia(k, criar) {
     var r = dadosDias[k];
-    if (!r && criar) { r = { tasks: [], txt: '', fotos: [] }; dadosDias[k] = r; }
+    if (!r && criar) { r = { tasks: [], txt: '' }; dadosDias[k] = r; }
     return r;
   }
 
@@ -1335,17 +1647,29 @@
     }
     salvarDias();
     if (ecAberto) { renderEcGrafico(); }
+    if (resumoAberto) { renderResumo(); }
   }
 
+  var REC_NOMES = { kroma: 'KROMA', athena: 'Athena Pro', easycoco: 'EasyCoco', ks: 'King Solomon', an: 'Advanced Nutrients' };
+  function atualizarReceitaTxt(id, v, el) {
+    v = (v || '').trim();
+    if (!v) { if (el) { el.value = el.getAttribute('data-v') || ''; } return; }
+    var cod = 'outra', k;
+    for (k in REC_NOMES) { if (Object.prototype.hasOwnProperty.call(REC_NOMES, k) && REC_NOMES[k].toLowerCase() === v.toLowerCase()) { cod = k; } }
+    var r = getDia(chaveDia(diaDaSemana(selIdx)), false), n;
+    if (!r) { return; }
+    for (n = 0; n < r.tasks.length; n++) { if (r.tasks[n].id === id && r.tasks[n].params) { r.tasks[n].params.receitaNome = cod === 'outra' ? v : ''; } }
+    atualizarReceita(id, cod);
+  }
   function atualizarReceita(id, rec) {
     var r = getDia(chaveDia(diaDaSemana(selIdx)), false);
     if (!r) { return; }
-    var ecRef = getDadosReceita(rec, document.getElementById('stage').value).ecRef;
+    var ecRef = rec === 'outra' ? null : getDadosReceita(rec, estagioRaw()).ecRef;
     var i;
     for (i = 0; i < r.tasks.length; i++) {
       if (r.tasks[i].id === id && r.tasks[i].params) {
         r.tasks[i].params.receita = rec;
-        r.tasks[i].params.ecin = ecRef.toFixed(2);
+        r.tasks[i].params.ecin = ecRef ? ecRef.toFixed(2) : '';
       }
     }
     salvarDias();
@@ -1503,7 +1827,7 @@
 
     var dSel = diaDaSemana(selIdx);
     var kSel = chaveDia(dSel);
-    var rSel = dadosDias[kSel] || { tasks: [], txt: '', fotos: [] };
+    var rSel = dadosDias[kSel] || { tasks: [], txt: '' };
 
     botoesPlanta();
     document.getElementById('calMes').textContent = MESES[dSel.getMonth()] + ' ' + dSel.getFullYear();
@@ -1583,6 +1907,8 @@
     document.getElementById('extraMsg').textContent = extraAberto ? msgMenu : '';
     document.getElementById('ecPainel').style.display = ecAberto ? 'block' : 'none';
     if (ecAberto) { renderEcGrafico(); }
+    document.getElementById('resPainel').style.display = resumoAberto ? 'block' : 'none';
+    if (resumoAberto) { renderResumo(); }
     document.getElementById('tarefasTitulo').textContent = (kSel === hojeKey) ? 'TAREFAS PARA HOJE' : ('TAREFAS DE ' + DIAS_ABREV[selIdx].toUpperCase() + ', ' + pad2(dSel.getDate()) + '/' + pad2(dSel.getMonth() + 1));
     var th = '';
     var topoPainel = '';
@@ -1641,9 +1967,8 @@
       }
       if (t.tipo === 'poda' && t.params) { topo = '<span class="rec-top rec-centro"><span class="rec-lbl">Tipo de poda</span></span>'; }
       if (t.tipo === 'agua' && t.params) {
-        topo = '<label class="rec-top"><span class="rec-lbl">Receita</span><select data-campo="receita" onchange="atualizarReceita(\'' + t.id + '\',this.value)">' +
-               '<option value="kroma"' + (t.params.receita !== 'athena' ? ' selected' : '') + '>KROMA</option>' +
-               '<option value="athena"' + (t.params.receita === 'athena' ? ' selected' : '') + '>Athena Pro</option></select></label>';
+        var recVal = t.params.receita === 'outra' ? (t.params.receitaNome || '') : (REC_NOMES[t.params.receita] || 'KROMA');
+        topo = '<label class="rec-top"><span class="rec-lbl">Receita</span><input type="text" class="rec-combo" data-campo="receita" list="listaRec" maxlength="30" placeholder="Digite o nome" value="' + esc(recVal) + '" data-v="' + esc(recVal) + '" onfocus="this.setAttribute(\'data-v\',this.value);this.value=\'\'" onblur="if(!this.value){this.value=this.getAttribute(\'data-v\')||\'\';}" onchange="atualizarReceitaTxt(\'' + t.id + '\',this.value,this)"></label>';
       }
             th += '<div class="tarefa' + (t.done ? ' done' : '') + '" data-id="' + t.id + '">' +
             '<button type="button" class="chk" onclick="alternarFeito(\'' + t.id + '\')" aria-label="Marcar como feita">' + (t.done ? ico('check', 16) : '') + '</button>' +
